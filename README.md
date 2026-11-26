@@ -7,6 +7,7 @@ This public repository hosts the illustration-led, bilingual website for Communi
 - **Website:** https://community-of-community.github.io/
 - **Issues:** https://github.com/Community-of-Community/CoC/issues
 - **Discussions:** https://github.com/Community-of-Community/CoC/discussions
+- **Discord:** https://discord.gg/Bh4C2dsYZW
 
 ## Preview and deployment
 
