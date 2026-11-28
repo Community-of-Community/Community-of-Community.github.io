@@ -4,6 +4,8 @@
 
 This public repository hosts the illustration-led, bilingual website for Community of Community (CoC): little friends, independent community homes, and one shared campfire. English is the default; the language switch remembers a visitor's choice. The founding members, community Issues, and Discussions live in the [main repository](https://github.com/Community-of-Community/CoC).
 
+The homepage’s [Projects section](https://community-of-community.github.io/#projects) features work from friends in the wider community, with links to try projects, read the code, and find launch posts where available.
+
 - **Website:** https://community-of-community.github.io/
 - **Issues:** https://github.com/Community-of-Community/CoC/issues
 - **Discussions:** https://github.com/Community-of-Community/CoC/discussions

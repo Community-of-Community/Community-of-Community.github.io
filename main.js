@@ -6,9 +6,20 @@ const translations = {
     "page.description": "A public-benefit, non-commercial gathering place for people building independent communities. Meet peers, learn from each other, and try small collaborations.",
     skip: "Skip to content",
     "nav.label": "Main navigation",
+    "nav.news": "News",
     "nav.story": "What we do",
     "nav.members": "Members",
+    "nav.projects": "Projects",
     "nav.contact": "Get in touch",
+    "news.title": "News",
+    "news.lead": "Updates from Community of Community.",
+    "news.pause": "Pause scroll",
+    "news.play": "Resume scroll",
+    "news.projectsTitle": "Featured projects are open",
+    "news.projectsBody": "CoC now spotlights collaborative projects from friends in the wider community—starting with Omni-Rewriter, AI Research Compass, and OpenWorld. Browse the covers, open the code, and follow the blogs.",
+    "news.projectsLink": "See featured projects",
+    "news.foundingTitle": "Community of Community founded",
+    "news.foundingBody": "CoC launches on 27 November 2026 with six founding communities: ResearchBoost Agent (RBA), NextTransformer, LMMs-Lab, Lumina Embodied, OpenWAM, and starVLA.",
     "language.label": "Language",
     "hero.title": "Make friends. Share possibilities.",
     "hero.description": "A public-benefit, non-commercial gathering place for people building independent communities. Meet peers, share what works, and try small collaborations.",
@@ -38,6 +49,18 @@ const translations = {
     "members.le": "Embodied AI for agents that act in the world.",
     "members.ow": "Open exploration of World–Action Model pretraining.",
     "members.sv": "Vision–language–action models for robotics.",
+    "projects.title": "Featured projects",
+    "projects.lead": "Here’s what friends in our wider community are building. Try something out, read the code, or find a spark for your next collaboration.",
+    "projects.about": "About",
+    "projects.omni.title": "Omni-Rewriter",
+    "projects.omni.dek": "Open agentic prompt-expansion harness for image/video generation — turns everyday intent into structured, model-ready prompts.",
+    "projects.compass.title": "AI Research Compass",
+    "projects.compass.dek": "A political-compass style map of AI research ideologies; open data, wiki entries, and shareable tests.",
+    "projects.openworld.title": "OpenWorld",
+    "projects.openworld.dek": "A large symbolic pixel-art open-world RPG in the browser; rules are data, and a language model can add new ones at runtime.",
+    "projects.link.project": "Project",
+    "projects.link.code": "Code",
+    "projects.link.blog": "Blog",
     "contact.title": "Come say hello.",
     "contact.lead": "Discord is where we meet. For public feedback or questions, use GitHub. Share personal contact details by email or in the form, not in public channels.",
     "contact.discord": "Join our Discord",
@@ -72,9 +95,20 @@ const translations = {
     "page.description": "为独立社区建设者而设的公益、非商业相聚空间。在这里认识同行、交流经验，尝试小型协作。",
     skip: "跳到主要内容",
     "nav.label": "主导航",
+    "nav.news": "动态",
     "nav.story": "我们做什么",
     "nav.members": "成员",
+    "nav.projects": "合作项目",
     "nav.contact": "如何参与",
+    "news.title": "新闻",
+    "news.lead": "Community of Community 的最新进展。",
+    "news.pause": "暂停滚动",
+    "news.play": "继续滚动",
+    "news.projectsTitle": "合作项目已经开放",
+    "news.projectsBody": "CoC 开始展示社区朋友的合作项目，首批收录 Omni-Rewriter、AI Research Compass 与 OpenWorld。欢迎浏览封面、打开源码，或阅读相关博客。",
+    "news.projectsLink": "查看合作项目",
+    "news.foundingTitle": "Community of Community 正式成立",
+    "news.foundingBody": "2026 年 11 月 27 日，CoC 成立，六个创始社区为：ResearchBoost Agent (RBA)、NextTransformer、LMMs-Lab、Lumina Embodied、OpenWAM、starVLA。",
     "language.label": "语言",
     "hero.title": "交朋友，一起探索可能。",
     "hero.description": "为独立社区建设者而设的公益、非商业相聚空间。在这里认识同行、交流经验，尝试小型协作。",
@@ -104,6 +138,18 @@ const translations = {
     "members.le": "面向具身智能与行动智能体的研究社区。",
     "members.ow": "开放探索 World–Action Model 预训练。",
     "members.sv": "面向机器人的视觉—语言—行动模型。",
+    "projects.title": "合作项目",
+    "projects.lead": "来看看社区朋友正在做的项目：动手试试、读读源码，或从中找到一起做点什么的灵感。",
+    "projects.about": "简介",
+    "projects.omni.title": "Omni-Rewriter",
+    "projects.omni.dek": "一个面向图像和视频生成的开放式智能体提示词扩写框架，把日常语言表达的想法整理成生成模型可直接使用的结构化提示词。",
+    "projects.compass.title": "AI Research Compass",
+    "projects.compass.dek": "借用政治罗盘的形式，绘制 AI 研究理念的坐标图，并提供开放数据、维基条目和可分享的测试。",
+    "projects.openworld.title": "OpenWorld",
+    "projects.openworld.dek": "一款采用符号化规则的大型浏览器像素风开放世界 RPG。游戏规则以数据形式保存，语言模型可以在游戏运行时添加新规则。",
+    "projects.link.project": "项目主页",
+    "projects.link.code": "源码",
+    "projects.link.blog": "博客",
     "contact.title": "来打个招呼吧。",
     "contact.lead": "我们在 Discord 相聚；公开反馈和提问可以去 GitHub。个人联系方式请通过邮件或表单分享，不要发在公开频道。",
     "contact.discord": "加入 Discord",
@@ -163,6 +209,27 @@ function setFormState(state) {
   renderFormState();
 }
 
+const newsTrack = document.querySelector("[data-news-track]");
+const newsToggle = document.querySelector("[data-news-toggle]");
+let newsPaused = false;
+
+function syncNewsToggleLabel() {
+  if (!newsToggle) return;
+  newsToggle.textContent = translate(newsPaused ? "news.play" : "news.pause");
+  newsToggle.setAttribute("aria-pressed", String(newsPaused));
+}
+
+function prepareNewsMarquee() {
+  if (!newsTrack) return;
+  const cards = newsTrack.querySelectorAll(".news-card");
+  const canScroll = cards.length >= 2;
+  newsTrack.classList.toggle("is-static", !canScroll);
+  if (newsToggle) newsToggle.hidden = !canScroll;
+  if (!canScroll || newsTrack.dataset.cloned === "1") return;
+  newsTrack.innerHTML += newsTrack.innerHTML;
+  newsTrack.dataset.cloned = "1";
+}
+
 function applyLanguage(language) {
   currentLanguage = Object.hasOwn(translations, language) ? language : "en";
   document.documentElement.lang = currentLanguage === "zh" ? "zh-CN" : "en";
@@ -176,6 +243,7 @@ function applyLanguage(language) {
   };
   Object.entries(translatedAttributes).forEach(([dataAttribute, targetAttribute]) => {
     document.querySelectorAll(`[${dataAttribute}]`).forEach((element) => {
+      if (element === newsToggle) return;
       const text = translate(element.getAttribute(dataAttribute));
       if (targetAttribute === "textContent") element.textContent = text;
       else element.setAttribute(targetAttribute, text);
@@ -185,6 +253,7 @@ function applyLanguage(language) {
     button.setAttribute("aria-pressed", String(button.dataset.language === currentLanguage));
   });
   form.querySelectorAll("[required]").forEach((field) => field.setCustomValidity(""));
+  syncNewsToggleLabel();
   renderFormState();
 }
 
@@ -192,9 +261,17 @@ let savedLanguage = "en";
 try {
   savedLanguage = localStorage.getItem(LANGUAGE_STORAGE_KEY) || "en";
 } catch {}
+prepareNewsMarquee();
 applyLanguage(savedLanguage);
 document.querySelector(".language-switch").hidden = false;
 mailtoFallback.hidden = false;
+if (newsToggle && newsTrack) {
+  newsToggle.addEventListener("click", () => {
+    newsPaused = !newsPaused;
+    newsTrack.classList.toggle("is-paused", newsPaused);
+    syncNewsToggleLabel();
+  });
+}
 document.querySelectorAll("[data-language]").forEach((button) => {
   button.addEventListener("click", () => {
     applyLanguage(button.dataset.language);

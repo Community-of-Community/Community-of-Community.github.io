@@ -18,8 +18,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..700&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap">
-    <link rel="stylesheet" href="styles.css">
-    <script src="main.js" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261128-lines">
+    <script src="main.js?v=20261128-lines" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -33,7 +33,9 @@
         <button type="button" data-language="zh" aria-pressed="false" lang="zh-CN">中文</button>
       </div>
       <nav class="primary-nav" aria-label="Main navigation" data-i18n-aria="nav.label">
+        <a href="#news" data-i18n="nav.news">News</a>
         <a href="#about" data-i18n="nav.story">What we do</a>
+        <a href="#projects" data-i18n="nav.projects">Projects</a>
         <a href="#members" data-i18n="nav.members">Members</a>
         <a href="#collaboration" data-i18n="nav.contact">Get in touch</a>
       </nav>
@@ -53,6 +55,31 @@
           <img class="media-frame" src="assets/coc-friends-campfire.jpg" width="1280" height="720" alt="Little friends share a campfire, surrounded by teal and coral community houses" data-i18n-alt="hero.imageAlt" loading="eager" fetchpriority="high">
           <figcaption data-i18n="hero.caption">Different homes. One warm fire.</figcaption>
         </figure>
+      </section>
+
+      <section class="news-section section-space" id="news" aria-labelledby="news-title">
+        <div class="page-width news-heading">
+          <div>
+            <h2 id="news-title" data-i18n="news.title">News</h2>
+            <p data-i18n="news.lead">Updates from Community of Community.</p>
+          </div>
+          <button type="button" class="text-link news-pause" data-news-toggle data-i18n="news.pause" aria-pressed="false" hidden>Pause scroll</button>
+        </div>
+        <div class="news-marquee" data-news-marquee>
+          <div class="news-track" data-news-track>
+            <article class="news-card">
+              <time datetime="2026-11-28">2026-11-28</time>
+              <h3 data-i18n="news.projectsTitle">Featured projects are open</h3>
+              <p data-i18n="news.projectsBody">CoC now spotlights collaborative projects from friends in the wider community—starting with Omni-Rewriter, AI Research Compass, and OpenWorld. Browse the covers, open the code, and follow the blogs.</p>
+              <a class="text-link" href="#projects" data-i18n="news.projectsLink">See featured projects</a>
+            </article>
+            <article class="news-card">
+              <time datetime="2026-11-27">2026-11-27</time>
+              <h3 data-i18n="news.foundingTitle">Community of Community founded</h3>
+              <p data-i18n="news.foundingBody">CoC launches on 27 November 2026 with six founding communities: ResearchBoost Agent (RBA), NextTransformer, LMMs-Lab, Lumina Embodied, OpenWAM, and starVLA.</p>
+            </article>
+          </div>
+        </div>
       </section>
 
       <section class="story-section page-width section-space" id="story" aria-labelledby="story-title">
@@ -95,6 +122,60 @@
           <div>
             <h3 data-i18n="about.dontTitle">What we don’t do</h3>
             <p data-i18n="about.two">We don’t run member communities, broker commercial access, or speak on anyone’s behalf. Participation is voluntary. The people involved decide what stays private and how they’re credited.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="projects-band section-space" id="projects" aria-labelledby="projects-title">
+        <div class="page-width">
+          <div class="section-intro projects-intro">
+            <h2 id="projects-title" data-i18n="projects.title">Featured projects</h2>
+            <p data-i18n="projects.lead">Here’s what friends in our wider community are building. Try something out, read the code, or find a spark for your next collaboration.</p>
+          </div>
+          <div class="projects-grid">
+            <article class="project" aria-labelledby="omni-title">
+              <img class="project-cover" src="assets/projects/omni-rewriter.svg" width="480" height="270" alt="" loading="lazy">
+              <div>
+                <h3 id="omni-title" lang="en" data-i18n="projects.omni.title">Omni-Rewriter</h3>
+                <div class="project-links">
+                  <a class="text-link" href="https://waynejin0918.github.io/Omni-Rewriter/" aria-labelledby="omni-site omni-title" target="_blank" rel="noopener noreferrer"><span id="omni-site" data-i18n="projects.link.project">Project</span><span aria-hidden="true">↗</span></a>
+                  <a class="text-link" href="https://github.com/WayneJin0918/Omni-Rewriter" aria-labelledby="omni-code omni-title" target="_blank" rel="noopener noreferrer"><span id="omni-code" data-i18n="projects.link.code">Code</span><span aria-hidden="true">↗</span></a>
+                </div>
+                <details class="project-details">
+                  <summary aria-labelledby="omni-about omni-title"><span id="omni-about" data-i18n="projects.about">About</span></summary>
+                  <p data-i18n="projects.omni.dek">Open agentic prompt-expansion harness for image/video generation — turns everyday intent into structured, model-ready prompts.</p>
+                </details>
+              </div>
+            </article>
+            <article class="project" aria-labelledby="compass-title">
+              <img class="project-cover" src="assets/projects/ai-research-compass.svg" width="480" height="270" alt="" loading="lazy">
+              <div>
+                <h3 id="compass-title" lang="en" data-i18n="projects.compass.title">AI Research Compass</h3>
+                <div class="project-links">
+                  <a class="text-link" href="https://sihanxu.me/ai-compass/en/" aria-labelledby="compass-site compass-title" target="_blank" rel="noopener noreferrer"><span id="compass-site" data-i18n="projects.link.project">Project</span><span aria-hidden="true">↗</span></a>
+                  <a class="text-link" href="https://github.com/SihanXU/ai-compass" aria-labelledby="compass-code compass-title" target="_blank" rel="noopener noreferrer"><span id="compass-code" data-i18n="projects.link.code">Code</span><span aria-hidden="true">↗</span></a>
+                </div>
+                <details class="project-details">
+                  <summary aria-labelledby="compass-about compass-title"><span id="compass-about" data-i18n="projects.about">About</span></summary>
+                  <p data-i18n="projects.compass.dek">A political-compass style map of AI research ideologies; open data, wiki entries, and shareable tests.</p>
+                </details>
+              </div>
+            </article>
+            <article class="project" aria-labelledby="openworld-title">
+              <img class="project-cover" src="assets/projects/openworld.svg" width="480" height="270" alt="" loading="lazy">
+              <div>
+                <h3 id="openworld-title" lang="en" data-i18n="projects.openworld.title">OpenWorld</h3>
+                <div class="project-links">
+                  <a class="text-link" href="https://openworldrpg.ai" aria-labelledby="openworld-site openworld-title" target="_blank" rel="noopener noreferrer"><span id="openworld-site" data-i18n="projects.link.project">Project</span><span aria-hidden="true">↗</span></a>
+                  <a class="text-link" href="https://github.com/SihanXU/openworld" aria-labelledby="openworld-code openworld-title" target="_blank" rel="noopener noreferrer"><span id="openworld-code" data-i18n="projects.link.code">Code</span><span aria-hidden="true">↗</span></a>
+                  <a class="text-link" href="https://openworldrpg.ai/news/launch/" aria-labelledby="openworld-blog openworld-title" target="_blank" rel="noopener noreferrer"><span id="openworld-blog" data-i18n="projects.link.blog">Blog</span><span aria-hidden="true">↗</span></a>
+                </div>
+                <details class="project-details">
+                  <summary aria-labelledby="openworld-about openworld-title"><span id="openworld-about" data-i18n="projects.about">About</span></summary>
+                  <p data-i18n="projects.openworld.dek">A large symbolic pixel-art open-world RPG in the browser; rules are data, and a language model can add new ones at runtime.</p>
+                </details>
+              </div>
+            </article>
           </div>
         </div>
       </section>
