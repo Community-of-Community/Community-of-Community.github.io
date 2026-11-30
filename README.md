@@ -17,6 +17,12 @@ The site is plain HTML, CSS, and JavaScript; no build dependencies are required.
 
 GitHub Pages publishes the repository root from `main` (`/`). The entry point is `index.html`; `.nojekyll` keeps deployment static.
 
+## Adding news
+
+Add a record to `news/news.js` in newest-first order. Give it a unique `id`, an ISO `YYYY-MM-DD` `date`, `titleEn`/`titleZh`, `bodyEn`/`bodyZh`, and at least one `links` entry with `labelEn`, `labelZh`, and `href`. Use full URLs for external links and paths relative to the site root (such as `index.html#projects`) for local links.
+
+The homepage shows only the latest three entries, using optional `summaryEn`/`summaryZh` when present. The archive at `news/` shows every entry with the full body and all its links.
+
 ## Artwork and publishing boundaries
 
 The homepage uses the existing CoC logo and the supplied `assets/coc-friends-*.jpg` illustrations. The cream, teal, and coral palette follows the logo; optimized JPEGs keep the image-led page lightweight. The six existing Founding Members and their links are retained, including ResearchBoost Agent (RBA).

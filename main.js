@@ -13,13 +13,11 @@ const translations = {
     "nav.contact": "Get in touch",
     "news.title": "News",
     "news.lead": "Updates from Community of Community.",
-    "news.pause": "Pause scroll",
-    "news.play": "Resume scroll",
-    "news.projectsTitle": "Featured projects are open",
-    "news.projectsBody": "CoC now spotlights collaborative projects from friends in the wider community—starting with Omni-Rewriter, AI Research Compass, and OpenWorld. Browse the covers, open the code, and follow the blogs.",
-    "news.projectsLink": "See featured projects",
-    "news.foundingTitle": "Community of Community founded",
-    "news.foundingBody": "CoC launches on 27 November 2026 with six founding communities: ResearchBoost Agent (RBA), NextTransformer, LMMs-Lab, Lumina Embodied, OpenWAM, and starVLA.",
+    "news.all": "All news",
+    "news.archiveTitle": "News Archive",
+    "news.archivePageTitle": "News Archive — Community of Community",
+    "news.archiveDescription": "Browse the full news archive from Community of Community.",
+    "news.home": "Back to homepage",
     "language.label": "Language",
     "hero.title": "Make friends. Share possibilities.",
     "hero.description": "A public-benefit, non-commercial gathering place for people building independent communities. Meet peers, share what works, and try small collaborations.",
@@ -52,6 +50,9 @@ const translations = {
     "projects.title": "Featured projects",
     "projects.lead": "Here’s what friends in our wider community are building. Try something out, read the code, or find a spark for your next collaboration.",
     "projects.about": "About",
+    "projects.rsi.title": "RSI-Infra Bench",
+    "projects.rsi.kicker": "Call for tasks · with RBA",
+    "projects.rsi.dek": "Our founding partner ResearchBoost Agent (RBA) is calling for candidate tasks for RSI-Infra Bench. Bring a public training repo, package it as a task, and check it with rsi-bench-vetkit.",
     "projects.omni.title": "Omni-Rewriter",
     "projects.omni.dek": "Open agentic prompt-expansion harness for image/video generation — turns everyday intent into structured, model-ready prompts.",
     "projects.compass.title": "AI Research Compass",
@@ -61,6 +62,8 @@ const translations = {
     "projects.link.project": "Project",
     "projects.link.code": "Code",
     "projects.link.blog": "Blog",
+    "projects.link.vetkit": "Vetkit",
+    "projects.link.rba": "RBA",
     "contact.title": "Come say hello.",
     "contact.lead": "Discord is where we meet. For public feedback or questions, use GitHub. Share personal contact details by email or in the form, not in public channels.",
     "contact.discord": "Join our Discord",
@@ -102,13 +105,11 @@ const translations = {
     "nav.contact": "如何参与",
     "news.title": "新闻",
     "news.lead": "Community of Community 的最新进展。",
-    "news.pause": "暂停滚动",
-    "news.play": "继续滚动",
-    "news.projectsTitle": "合作项目已经开放",
-    "news.projectsBody": "CoC 开始展示社区朋友的合作项目，首批收录 Omni-Rewriter、AI Research Compass 与 OpenWorld。欢迎浏览封面、打开源码，或阅读相关博客。",
-    "news.projectsLink": "查看合作项目",
-    "news.foundingTitle": "Community of Community 正式成立",
-    "news.foundingBody": "2026 年 11 月 27 日，CoC 成立，六个创始社区为：ResearchBoost Agent (RBA)、NextTransformer、LMMs-Lab、Lumina Embodied、OpenWAM、starVLA。",
+    "news.all": "查看全部新闻",
+    "news.archiveTitle": "新闻归档",
+    "news.archivePageTitle": "新闻归档 — Community of Community",
+    "news.archiveDescription": "浏览 Community of Community 的全部新闻。",
+    "news.home": "返回主页",
     "language.label": "语言",
     "hero.title": "交朋友，一起探索可能。",
     "hero.description": "为独立社区建设者而设的公益、非商业相聚空间。在这里认识同行、交流经验，尝试小型协作。",
@@ -141,6 +142,9 @@ const translations = {
     "projects.title": "合作项目",
     "projects.lead": "来看看社区朋友正在做的项目：动手试试、读读源码，或从中找到一起做点什么的灵感。",
     "projects.about": "简介",
+    "projects.rsi.title": "RSI-Infra Bench",
+    "projects.rsi.kicker": "题目召集 · 携手 RBA",
+    "projects.rsi.dek": "创始伙伴 ResearchBoost Agent（RBA）正在为 RSI-Infra Bench 召集候选题目。欢迎带上公开训练仓库，做成候选题，并用 rsi-bench-vetkit 验题。",
     "projects.omni.title": "Omni-Rewriter",
     "projects.omni.dek": "一个面向图像和视频生成的开放式智能体提示词扩写框架，把日常语言表达的想法整理成生成模型可直接使用的结构化提示词。",
     "projects.compass.title": "AI Research Compass",
@@ -150,6 +154,8 @@ const translations = {
     "projects.link.project": "项目主页",
     "projects.link.code": "源码",
     "projects.link.blog": "博客",
+    "projects.link.vetkit": "Vetkit",
+    "projects.link.rba": "RBA",
     "contact.title": "来打个招呼吧。",
     "contact.lead": "我们在 Discord 相聚；公开反馈和提问可以去 GitHub。个人联系方式请通过邮件或表单分享，不要发在公开频道。",
     "contact.discord": "加入 Discord",
@@ -181,60 +187,57 @@ const translations = {
   }
 };
 
-const form = document.getElementById("intro-form");
-const formPanel = document.getElementById("collaboration-form");
-const statusMessage = document.getElementById("form-status");
-const submitButton = form.querySelector('button[type="submit"]');
-const submitLabel = document.getElementById("submit-label");
-const mailtoFallback = document.getElementById("mailto-fallback");
-const formHash = `#${formPanel.id}`;
+const newsList = document.querySelector("[data-news-list]");
+const isNewsArchive = newsList?.dataset.newsList === "archive";
 let currentLanguage = "en";
-let formState = "idle";
 
 function translate(key) {
   return translations[currentLanguage][key] ?? translations.en[key] ?? key;
 }
 
-function renderFormState() {
-  const sending = formState === "sending";
-  submitButton.disabled = sending;
-  form.setAttribute("aria-busy", String(sending));
-  statusMessage.dataset.state = formState;
-  submitLabel.textContent = translate(sending ? "form.sending" : "form.submit");
-  statusMessage.textContent = formState === "idle" ? "" : translate(`form.${formState}`);
-}
+function renderNews() {
+  if (!newsList || typeof newsItems === "undefined") return;
+  const suffix = currentLanguage === "zh" ? "Zh" : "En";
+  const sortedNews = [...newsItems].sort((first, second) => second.date.localeCompare(first.date));
+  const visibleNews = isNewsArchive ? sortedNews : sortedNews.slice(0, 3);
+  const siteRoot = new URL(isNewsArchive ? "../" : "./", document.baseURI);
 
-function setFormState(state) {
-  formState = state;
-  renderFormState();
-}
+  const cards = visibleNews.map((item) => {
+    const card = document.createElement("article");
+    card.className = "news-card";
+    card.id = `news-${item.id}`;
 
-const newsTrack = document.querySelector("[data-news-track]");
-const newsToggle = document.querySelector("[data-news-toggle]");
-let newsPaused = false;
+    const date = document.createElement("time");
+    date.dateTime = item.date;
+    date.textContent = item.date;
 
-function syncNewsToggleLabel() {
-  if (!newsToggle) return;
-  newsToggle.textContent = translate(newsPaused ? "news.play" : "news.pause");
-  newsToggle.setAttribute("aria-pressed", String(newsPaused));
-}
+    const title = document.createElement(isNewsArchive ? "h2" : "h3");
+    title.textContent = item[`title${suffix}`];
 
-function prepareNewsMarquee() {
-  if (!newsTrack) return;
-  const cards = newsTrack.querySelectorAll(".news-card");
-  const canScroll = cards.length >= 2;
-  newsTrack.classList.toggle("is-static", !canScroll);
-  if (newsToggle) newsToggle.hidden = !canScroll;
-  if (!canScroll || newsTrack.dataset.cloned === "1") return;
-  newsTrack.innerHTML += newsTrack.innerHTML;
-  newsTrack.dataset.cloned = "1";
+    const body = document.createElement("p");
+    body.textContent = (isNewsArchive ? null : item[`summary${suffix}`]) ?? item[`body${suffix}`];
+
+    const links = document.createElement("div");
+    links.className = "news-links";
+    item.links.forEach((link) => {
+      const anchor = document.createElement("a");
+      anchor.className = "text-link";
+      anchor.href = new URL(link.href, siteRoot).href;
+      anchor.textContent = link[`label${suffix}`];
+      links.append(anchor);
+    });
+
+    card.append(date, title, body, links);
+    return card;
+  });
+  newsList.replaceChildren(...cards);
 }
 
 function applyLanguage(language) {
   currentLanguage = Object.hasOwn(translations, language) ? language : "en";
   document.documentElement.lang = currentLanguage === "zh" ? "zh-CN" : "en";
-  document.title = translate("page.title");
-  document.querySelector('meta[name="description"]').content = translate("page.description");
+  document.title = translate(isNewsArchive ? "news.archivePageTitle" : "page.title");
+  document.querySelector('meta[name="description"]').content = translate(isNewsArchive ? "news.archiveDescription" : "page.description");
   const translatedAttributes = {
     "data-i18n": "textContent",
     "data-i18n-placeholder": "placeholder",
@@ -243,7 +246,6 @@ function applyLanguage(language) {
   };
   Object.entries(translatedAttributes).forEach(([dataAttribute, targetAttribute]) => {
     document.querySelectorAll(`[${dataAttribute}]`).forEach((element) => {
-      if (element === newsToggle) return;
       const text = translate(element.getAttribute(dataAttribute));
       if (targetAttribute === "textContent") element.textContent = text;
       else element.setAttribute(targetAttribute, text);
@@ -252,26 +254,17 @@ function applyLanguage(language) {
   document.querySelectorAll("[data-language]").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.language === currentLanguage));
   });
-  form.querySelectorAll("[required]").forEach((field) => field.setCustomValidity(""));
-  syncNewsToggleLabel();
-  renderFormState();
+  renderNews();
+  updateFormLanguage?.();
 }
 
+const updateFormLanguage = initializeForm();
 let savedLanguage = "en";
 try {
   savedLanguage = localStorage.getItem(LANGUAGE_STORAGE_KEY) || "en";
 } catch {}
-prepareNewsMarquee();
 applyLanguage(savedLanguage);
 document.querySelector(".language-switch").hidden = false;
-mailtoFallback.hidden = false;
-if (newsToggle && newsTrack) {
-  newsToggle.addEventListener("click", () => {
-    newsPaused = !newsPaused;
-    newsTrack.classList.toggle("is-paused", newsPaused);
-    syncNewsToggleLabel();
-  });
-}
 document.querySelectorAll("[data-language]").forEach((button) => {
   button.addEventListener("click", () => {
     applyLanguage(button.dataset.language);
@@ -281,78 +274,110 @@ document.querySelectorAll("[data-language]").forEach((button) => {
   });
 });
 
-if (["http:", "https:"].includes(window.location.protocol)) {
-  const nextUrl = new URL(window.location.href);
-  nextUrl.search = "";
-  nextUrl.searchParams.set("submitted", "1");
-  nextUrl.hash = formHash;
-  form.elements.namedItem("_next").value = nextUrl.href;
-}
+function initializeForm() {
+  const form = document.getElementById("intro-form");
+  if (!form) return;
+  const formPanel = document.getElementById("collaboration-form");
+  const statusMessage = document.getElementById("form-status");
+  const submitButton = form.querySelector('button[type="submit"]');
+  const submitLabel = document.getElementById("submit-label");
+  const mailtoFallback = document.getElementById("mailto-fallback");
+  const formHash = `#${formPanel.id}`;
+  let formState = "idle";
 
-const returnUrl = new URL(window.location.href);
-if (returnUrl.hash === formHash) formPanel.open = true;
-if (returnUrl.searchParams.get("submitted") === "1") {
-  formPanel.open = true;
-  setFormState("success");
-  returnUrl.searchParams.delete("submitted");
-  returnUrl.hash = formHash;
-  try {
-    window.history.replaceState(null, "", returnUrl.href);
-  } catch {}
-  window.requestAnimationFrame(() => statusMessage.focus());
-}
-window.addEventListener("hashchange", () => {
-  if (window.location.hash === formHash) formPanel.open = true;
-});
-document.querySelectorAll(`a[href="${formHash}"]`).forEach((link) => {
-  link.addEventListener("click", (event) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    formPanel.open = true;
-    window.requestAnimationFrame(() => document.getElementById("intro-name").focus({ preventScroll: true }));
-  });
-});
-
-function buildMailtoHref() {
-  const value = (name) => (form.elements.namedItem(name)?.value || "").trim();
-  const body = [
-    `Name: ${value("name")}`, `Community / project: ${value("community")}`, "",
-    "What I can offer:", value("offer"), "", "What I am looking for:", value("seeking"), "",
-    `Contact email: ${value("email")}`,
-    value("wechat") ? `WeChat: ${value("wechat")}` : "",
-    value("notes") ? `Notes: ${value("notes")}` : ""
-  ].filter(Boolean).join("\n");
-  return `mailto:wayneyjin@gmail.com?subject=${encodeURIComponent("CoC — Collaboration Intro")}&body=${encodeURIComponent(body)}`;
-}
-
-function validateIntroduction() {
-  form.querySelectorAll("[required]").forEach((field) => {
-    field.setCustomValidity(field.value.trim() ? "" : translate("form.fieldRequired"));
-  });
-  if (form.reportValidity()) return true;
-  setFormState("invalid");
-  return false;
-}
-
-form.addEventListener("invalid", (event) => {
-  event.target.setAttribute("aria-invalid", "true");
-  setFormState("invalid");
-}, true);
-form.addEventListener("input", (event) => {
-  if (!(event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement)) return;
-  event.target.setCustomValidity("");
-  event.target.removeAttribute("aria-invalid");
-  if (["invalid", "success"].includes(formState)) setFormState("idle");
-});
-form.addEventListener("submit", (event) => {
-  if (formState === "sending" || !validateIntroduction() || form.elements.namedItem("_honey").value) {
-    event.preventDefault();
-    return;
+  function renderFormState() {
+    const sending = formState === "sending";
+    submitButton.disabled = sending;
+    form.setAttribute("aria-busy", String(sending));
+    statusMessage.dataset.state = formState;
+    submitLabel.textContent = translate(sending ? "form.sending" : "form.submit");
+    statusMessage.textContent = formState === "idle" ? "" : translate(`form.${formState}`);
   }
-  setFormState("sending");
-});
-window.addEventListener("pageshow", (event) => {
-  if (event.persisted && formState === "sending") setFormState("idle");
-});
-mailtoFallback.addEventListener("click", () => {
-  if (validateIntroduction()) window.location.href = buildMailtoHref();
-});
+
+  function setFormState(state) {
+    formState = state;
+    renderFormState();
+  }
+
+  mailtoFallback.hidden = false;
+  if (["http:", "https:"].includes(window.location.protocol)) {
+    const nextUrl = new URL(window.location.href);
+    nextUrl.search = "";
+    nextUrl.searchParams.set("submitted", "1");
+    nextUrl.hash = formHash;
+    form.elements.namedItem("_next").value = nextUrl.href;
+  }
+
+  const returnUrl = new URL(window.location.href);
+  if (returnUrl.hash === formHash) formPanel.open = true;
+  if (returnUrl.searchParams.get("submitted") === "1") {
+    formPanel.open = true;
+    setFormState("success");
+    returnUrl.searchParams.delete("submitted");
+    returnUrl.hash = formHash;
+    try {
+      window.history.replaceState(null, "", returnUrl.href);
+    } catch {}
+    window.requestAnimationFrame(() => statusMessage.focus());
+  }
+  window.addEventListener("hashchange", () => {
+    if (window.location.hash === formHash) formPanel.open = true;
+  });
+  document.querySelectorAll(`a[href="${formHash}"]`).forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      formPanel.open = true;
+      window.requestAnimationFrame(() => document.getElementById("intro-name").focus({ preventScroll: true }));
+    });
+  });
+
+  function buildMailtoHref() {
+    const value = (name) => (form.elements.namedItem(name)?.value || "").trim();
+    const body = [
+      `Name: ${value("name")}`, `Community / project: ${value("community")}`, "",
+      "What I can offer:", value("offer"), "", "What I am looking for:", value("seeking"), "",
+      `Contact email: ${value("email")}`,
+      value("wechat") ? `WeChat: ${value("wechat")}` : "",
+      value("notes") ? `Notes: ${value("notes")}` : ""
+    ].filter(Boolean).join("\n");
+    return `mailto:wayneyjin@gmail.com?subject=${encodeURIComponent("CoC — Collaboration Intro")}&body=${encodeURIComponent(body)}`;
+  }
+
+  function validateIntroduction() {
+    form.querySelectorAll("[required]").forEach((field) => {
+      field.setCustomValidity(field.value.trim() ? "" : translate("form.fieldRequired"));
+    });
+    if (form.reportValidity()) return true;
+    setFormState("invalid");
+    return false;
+  }
+
+  form.addEventListener("invalid", (event) => {
+    event.target.setAttribute("aria-invalid", "true");
+    setFormState("invalid");
+  }, true);
+  form.addEventListener("input", (event) => {
+    if (!(event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement)) return;
+    event.target.setCustomValidity("");
+    event.target.removeAttribute("aria-invalid");
+    if (["invalid", "success"].includes(formState)) setFormState("idle");
+  });
+  form.addEventListener("submit", (event) => {
+    if (formState === "sending" || !validateIntroduction() || form.elements.namedItem("_honey").value) {
+      event.preventDefault();
+      return;
+    }
+    setFormState("sending");
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted && formState === "sending") setFormState("idle");
+  });
+  mailtoFallback.addEventListener("click", () => {
+    if (validateIntroduction()) window.location.href = buildMailtoHref();
+  });
+
+  return () => {
+    form.querySelectorAll("[required]").forEach((field) => field.setCustomValidity(""));
+    renderFormState();
+  };
+}

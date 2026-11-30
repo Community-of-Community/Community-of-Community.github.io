@@ -18,8 +18,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..700&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap">
-    <link rel="stylesheet" href="styles.css?v=20261128-lines">
-    <script src="main.js?v=20261128-lines" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261130-news">
+    <script src="news/news.js?v=20261130-news" defer></script>
+    <script src="main.js?v=20261130-news" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -63,23 +64,10 @@
             <h2 id="news-title" data-i18n="news.title">News</h2>
             <p data-i18n="news.lead">Updates from Community of Community.</p>
           </div>
-          <button type="button" class="text-link news-pause" data-news-toggle data-i18n="news.pause" aria-pressed="false" hidden>Pause scroll</button>
+          <a class="text-link" href="news/"><span data-i18n="news.all">All news</span><span aria-hidden="true">→</span></a>
         </div>
-        <div class="news-marquee" data-news-marquee>
-          <div class="news-track" data-news-track>
-            <article class="news-card">
-              <time datetime="2026-11-28">2026-11-28</time>
-              <h3 data-i18n="news.projectsTitle">Featured projects are open</h3>
-              <p data-i18n="news.projectsBody">CoC now spotlights collaborative projects from friends in the wider community—starting with Omni-Rewriter, AI Research Compass, and OpenWorld. Browse the covers, open the code, and follow the blogs.</p>
-              <a class="text-link" href="#projects" data-i18n="news.projectsLink">See featured projects</a>
-            </article>
-            <article class="news-card">
-              <time datetime="2026-11-27">2026-11-27</time>
-              <h3 data-i18n="news.foundingTitle">Community of Community founded</h3>
-              <p data-i18n="news.foundingBody">CoC launches on 27 November 2026 with six founding communities: ResearchBoost Agent (RBA), NextTransformer, LMMs-Lab, Lumina Embodied, OpenWAM, and starVLA.</p>
-            </article>
-          </div>
-        </div>
+        <div class="page-width news-list news-list--latest" data-news-list="latest"></div>
+        <noscript><p class="page-width">Enable JavaScript to read the latest news. / 请启用 JavaScript 查看最新新闻。</p></noscript>
       </section>
 
       <section class="story-section page-width section-space" id="story" aria-labelledby="story-title">
@@ -133,6 +121,21 @@
             <p data-i18n="projects.lead">Here’s what friends in our wider community are building. Try something out, read the code, or find a spark for your next collaboration.</p>
           </div>
           <div class="projects-grid">
+            <article class="project" aria-labelledby="rsi-title">
+              <img class="project-cover" src="assets/projects/rsi-infra-bench.svg" width="480" height="270" alt="" loading="lazy">
+              <div>
+                <h3 id="rsi-title" lang="en" data-i18n="projects.rsi.title">RSI-Infra Bench</h3>
+                <p class="project-kicker" data-i18n="projects.rsi.kicker">Call for tasks · with RBA</p>
+                <div class="project-links">
+                  <a class="text-link" href="https://github.com/DAGroup-PKU/ResearchBoost-Agent/tree/vetkit" aria-labelledby="rsi-code rsi-title" target="_blank" rel="noopener noreferrer"><span id="rsi-code" data-i18n="projects.link.vetkit">Vetkit</span><span aria-hidden="true">↗</span></a>
+                  <a class="text-link" href="https://ai4ai-for-anything.github.io/" aria-labelledby="rsi-rba rsi-title" target="_blank" rel="noopener noreferrer"><span id="rsi-rba" data-i18n="projects.link.rba">RBA</span><span aria-hidden="true">↗</span></a>
+                </div>
+                <details class="project-details">
+                  <summary aria-labelledby="rsi-about rsi-title"><span id="rsi-about" data-i18n="projects.about">About</span></summary>
+                  <p data-i18n="projects.rsi.dek">Our founding partner ResearchBoost Agent (RBA) is calling for candidate tasks for RSI-Infra Bench. Bring a public training repo, package it as a task, and check it with rsi-bench-vetkit.</p>
+                </details>
+              </div>
+            </article>
             <article class="project" aria-labelledby="omni-title">
               <img class="project-cover" src="assets/projects/omni-rewriter.svg" width="480" height="270" alt="" loading="lazy">
               <div>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0v20" fill="none" stroke="#244c44" stroke-opacity=".14"/>
+    </pattern>
+  </defs>
+  <path fill="#eaf0e3" d="M0 0h480v270H0z"/>
+  <path fill="url(#grid)" opacity=".7" d="M0 0h480v270H0z"/>
+  <!-- repo tray -->
+  <rect x="48" y="62" width="168" height="148" rx="10" fill="#cddcce"/>
+  <rect x="42" y="56" width="168" height="148" rx="10" fill="#fff9ee" stroke="#2e7167" stroke-width="2"/>
+  <path d="M42 86h168" stroke="#2e7167" stroke-width="2"/>
+  <path d="M58 72h36v8H58z" fill="#c65b47"/>
+  <path d="M64 108h48m-48 16h72m-72 16h56m-56 16h64" stroke="#78a294" stroke-width="3" stroke-linecap="round"/>
+  <rect x="148" y="118" width="42" height="54" rx="4" fill="#eaf0e3" stroke="#2e7167" stroke-width="2"/>
+  <path d="M156 132h26m-26 12h18m-18 12h22" stroke="#2e7167" stroke-width="2" stroke-linecap="round"/>
+  <!-- arrow -->
+  <path d="M232 135h36" stroke="#2e7167" stroke-width="3" stroke-linecap="round"/>
+  <path d="m258 122 18 13-18 13" fill="none" stroke="#c65b47" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- checklist board -->
+  <rect x="292" y="48" width="150" height="176" rx="10" fill="#cddcce"/>
+  <rect x="286" y="42" width="150" height="176" rx="10" fill="#fff9ee" stroke="#2e7167" stroke-width="2"/>
+  <rect x="318" y="34" width="86" height="22" rx="8" fill="#a9c3ad" stroke="#2e7167" stroke-width="2"/>
+  <path d="M308 86h18v18h-18zm0 40h18v18h-18zm0 40h18v18h-18z" fill="none" stroke="#2e7167" stroke-width="2"/>
+  <path d="m311 95 5 5 9-10m-14 45 5 5 9-10m-14 45 5 5 9-10" fill="none" stroke="#c65b47" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M340 94h70m-70 40h58m-58 40h64" stroke="#78a294" stroke-width="3" stroke-linecap="round"/>
+  <!-- spark -->
+  <path d="m248 78 5 5-5 5-5-5z" fill="#c65b47"/>
+  <circle cx="252" cy="198" r="4" fill="#a9c3ad"/>
+</svg>
